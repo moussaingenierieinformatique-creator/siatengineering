@@ -1,3 +1,4 @@
+import { useT } from "@/lib/i18n";
 import { createFileRoute, Link, useSearch } from "@tanstack/react-router";
 import { Check, ArrowRight } from "lucide-react";
 import { SiteLayout } from "@/components/site/SiteLayout";
@@ -35,25 +36,27 @@ export const Route = createFileRoute("/merci")({
   }),
 });
 
-const MESSAGES = {
-  contact: {
-    titre: "Merci, votre message a bien été envoyé",
-    texte:
-      "Nos équipes ont bien reçu votre demande et vous répondent sous 48 heures ouvrées depuis l'implantation la plus proche.",
-  },
-  candidature: {
-    titre: "Merci, votre candidature a bien été enregistrée",
-    texte:
-      "Votre dossier est transmis à notre service des ressources humaines. Nous revenons vers vous si votre profil correspond à un besoin en cours.",
-  },
-  newsletter: {
-    titre: "Merci, votre inscription est confirmée",
-    texte:
-      "Vous recevrez nos actualités projets et appels à candidatures. Vous pouvez vous désinscrire à tout moment via le lien présent dans chaque email.",
-  },
-} as const;
+
 
 function Merci() {
+  const t = useT();
+const MESSAGES = {
+  contact: {
+    titre: t("Merci, votre message a bien été envoyé", "Thank you, your message has been sent"),
+    texte:
+      t("Nos équipes ont bien reçu votre demande et vous répondent sous 48 heures ouvrées depuis l'implantation la plus proche.", "Our teams have received your enquiry and will respond within 48 business hours from your nearest office."),
+  },
+  candidature: {
+    titre: t("Merci, votre candidature a bien été enregistrée", "Thank you, your application has been received"),
+    texte:
+      t("Votre dossier est transmis à notre service des ressources humaines. Nous revenons vers vous si votre profil correspond à un besoin en cours.", "Your application has been forwarded to our human resources department. We will contact you if your profile matches a current vacancy."),
+  },
+  newsletter: {
+    titre: t("Merci, votre inscription est confirmée", "Thank you, your subscription is confirmed"),
+    texte:
+      t("Vous recevrez nos actualités projets et appels à candidatures. Vous pouvez vous désinscrire à tout moment via le lien présent dans chaque email.", "You will receive project updates and recruitment announcements. You can unsubscribe at any time using the link in each email."),
+  },
+} as const;
   const { type = "contact" } = useSearch({ from: "/merci" });
   const m = MESSAGES[type];
 
@@ -71,22 +74,20 @@ function Merci() {
             {m.texte}
           </p>
           <p className="mx-auto mt-4 max-w-xl text-xs leading-relaxed text-muted-foreground">
-            Les données transmises sont utilisées uniquement pour traiter votre demande et ne sont
-            jamais cédées à des tiers. Vous pouvez demander leur accès, leur rectification ou leur
-            suppression en écrivant à contact@siat-engineering.com.
+            {t("Les données transmises sont utilisées uniquement pour traiter votre demande et ne sont jamais cédées à des tiers. Vous pouvez demander leur accès, leur rectification ou leur suppression en écrivant à contact@siat-engineering.com.", "The data you submit is used only to process your request and is never shared with third parties. You can request access, correction or deletion by emailing contact@siat-engineering.com.")}
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link
               to="/"
               className="inline-flex items-center gap-2 rounded-sm bg-primary px-6 py-3.5 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
             >
-              Retour à l'accueil <ArrowRight className="h-4 w-4" />
+              {t("Retour à l'accueil", "Back to home")} <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
               to="/savoir-faire"
               className="inline-flex items-center gap-2 rounded-sm border border-accent px-6 py-3.5 text-sm font-semibold text-accent transition-colors hover:bg-accent hover:text-accent-foreground"
             >
-              Découvrir nos savoir-faire
+              {t("Découvrir nos savoir-faire", "Explore our expertise")}
             </Link>
           </div>
         </div>

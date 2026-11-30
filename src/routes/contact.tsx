@@ -3,7 +3,8 @@ import { useState, type FormEvent } from "react";
 import { Mail, MapPin, Phone, Send, Navigation, ChevronDown } from "lucide-react";
 import { SiteLayout, PageHero, SectionTitle } from "@/components/site/SiteLayout";
 import { AfricaPresenceMap } from "@/components/site/AfricaPresenceMap";
-import { COUNTRIES, SITE } from "@/lib/site-data";
+import { useSiteData } from "@/lib/site-data-i18n";
+import { useT } from "@/lib/i18n";
 import { photo } from "@/lib/photos";
 import { telHref } from "@/lib/utils";
 
@@ -43,6 +44,8 @@ const FLAGS: Record<string, string> = {
 };
 
 function Contact() {
+  const t = useT();
+  const { COUNTRIES, SITE } = useSiteData();
   const navigate = useNavigate();
   const [consent, setConsent] = useState(false);
 
@@ -56,9 +59,9 @@ function Contact() {
   return (
     <SiteLayout>
       <PageHero
-        eyebrow="Contact"
-        title="Parlons de votre projet"
-        intro="Nos équipes vous répondent sous 48 heures depuis l'une de nos sept implantations."
+        eyebrow={t("Contact", "Contact")}
+        title={t("Parlons de votre projet", "Let's discuss your project")}
+        intro={t("Nos équipes vous répondent sous 48 heures depuis l'une de nos sept implantations.", "Our teams will respond within 48 hours from one of our seven locations.")}
         images={[
           photo("img_p7_1"),
           photo("img_p9_2"),
@@ -71,31 +74,31 @@ function Contact() {
       <section className="mx-auto max-w-7xl px-5 py-24 lg:px-8">
         <div className="grid gap-14 lg:grid-cols-[1.1fr_1fr]">
           <div>
-            <SectionTitle eyebrow="Écrivez-nous" title="Formulaire de contact" />
+            <SectionTitle eyebrow={t("Écrivez-nous", "Write to us")} title={t("Formulaire de contact", "Contact form")} />
             <form onSubmit={submit} className="mt-8 space-y-5">
               <div className="grid gap-5 sm:grid-cols-2">
                 <div>
                   <label htmlFor="nom" className="mb-2 block text-sm font-medium text-foreground">
-                    Nom complet
+                    {t("Nom complet", "Full name")}
                   </label>
                   <input id="nom" name="nom" required className={inputClass} />
                 </div>
                 <div>
                   <label htmlFor="email" className="mb-2 block text-sm font-medium text-foreground">
-                    Email
+                    {t("Email", "Email")}
                   </label>
                   <input id="email" name="email" type="email" required className={inputClass} />
                 </div>
               </div>
               <div>
                 <label htmlFor="sujet" className="mb-2 block text-sm font-medium text-foreground">
-                  Sujet
+                  {t("Sujet", "Subject")}
                 </label>
                 <input id="sujet" name="sujet" required className={inputClass} />
               </div>
               <div>
                 <label htmlFor="message" className="mb-2 block text-sm font-medium text-foreground">
-                  Message
+                  {t("Message", "Message")}
                 </label>
                 <textarea id="message" name="message" rows={6} required className={inputClass} />
               </div>
@@ -110,9 +113,7 @@ function Contact() {
                   className="mt-1 h-4 w-4 shrink-0 accent-[hsl(var(--accent))]"
                 />
                 <label htmlFor="consent" className="text-sm leading-relaxed text-muted-foreground">
-                  J'accepte que les informations transmises soient utilisées uniquement pour traiter
-                  ma demande, conformément à la politique de confidentialité du Groupe
-                  SIAT-Engineering. Aucune donnée n'est cédée à des tiers.
+                  {t("J'accepte que les informations transmises soient utilisées uniquement pour traiter ma demande, conformément à la politique de confidentialité du Groupe SIAT-Engineering. Aucune donnée n'est cédée à des tiers.", "I agree that the information submitted will be used solely to process my request, in accordance with Groupe SIAT-Engineering's privacy policy. No data will be shared with third parties.")}
                 </label>
               </div>
               <button
@@ -120,13 +121,13 @@ function Contact() {
                 disabled={!consent}
                 className="inline-flex items-center gap-2 rounded-sm bg-accent px-7 py-3.5 text-sm font-semibold text-accent-foreground transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
               >
-                Envoyer le message <Send className="h-4 w-4" />
+                {t("Envoyer le message", "Send message")} <Send className="h-4 w-4" />
               </button>
             </form>
 
             <div className="mt-10">
               <div className="rounded-sm border border-border bg-card p-5">
-                <p className="eyebrow">Notre présence en Afrique</p>
+                <p className="eyebrow">{t("Notre présence en Afrique", "Our presence in Africa")}</p>
                 <div className="mt-4 flex justify-center">
                   <AfricaPresenceMap />
                 </div>
@@ -138,7 +139,7 @@ function Contact() {
 
           <div>
             <div className="rule-accent bg-surface p-6">
-              <p className="text-sm text-muted-foreground">Adresse email officielle</p>
+              <p className="text-sm text-muted-foreground">{t("Adresse email officielle", "Official email address")}</p>
               <a
                 href={`mailto:${SITE.email}`}
                 className="mt-1 flex items-center gap-2 font-display text-lg font-semibold text-primary hover:text-accent"
@@ -149,13 +150,13 @@ function Contact() {
             <div className="mt-8 space-y-6">
               {COUNTRIES.map((c) => (
                 <div
-                  key={c.pays}
+                  key={c.paysFr}
                   className="group relative overflow-hidden rounded-sm border border-border bg-card"
                 >
                   <div className="flag-silk relative aspect-[3/2] w-full overflow-hidden bg-navy-deep">
                     <img
-                      src={FLAGS[c.pays]}
-                      alt={`Drapeau ${c.pays}`}
+                      src={FLAGS[c.paysFr]}
+                      alt={t(`Drapeau ${c.pays}`, `Flag of ${c.pays}`)}
                       loading="lazy"
                       className="animate-flag-wave h-full w-full object-cover"
                     />
@@ -234,7 +235,7 @@ function Contact() {
 
                     <div className="mt-5">
                       <iframe
-                        title={`Carte du bureau de ${c.ville}`}
+                        title={t(`Carte du bureau de ${c.ville}`, `Map of the ${c.ville} office`)}
                         src={`https://maps.google.com/maps?q=${encodeURIComponent(c.mapQuery)}&z=12&output=embed`}
                         loading="lazy"
                         className="h-44 w-full rounded-sm border border-border"
@@ -245,7 +246,7 @@ function Contact() {
                         rel="noopener noreferrer"
                         className="mt-3 inline-flex items-center gap-2 rounded-sm border border-accent px-4 py-2 font-display text-xs font-semibold uppercase tracking-widest text-accent transition-colors hover:bg-accent hover:text-accent-foreground"
                       >
-                        <Navigation className="h-4 w-4" /> Itinéraire
+                        <Navigation className="h-4 w-4" /> {t("Itinéraire", "Directions")}
                       </a>
                     </div>
                   </div>

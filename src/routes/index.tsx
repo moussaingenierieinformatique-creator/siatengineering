@@ -4,7 +4,9 @@ import { useEffect, useState, type FormEvent } from "react";
 import hero from "@/assets/banniere-siat.jpg.asset.json";
 import { SiteLayout, SectionTitle } from "@/components/site/SiteLayout";
 import { RotatingImage } from "@/components/site/RotatingImage";
-import { CHIFFRES, COUNTRIES, DOMAINS, PARTNERS, partnerLogo } from "@/lib/site-data";
+import { partnerLogo } from "@/lib/site-data";
+import { useT } from "@/lib/i18n";
+import { useSiteData } from "@/lib/site-data-i18n";
 import { photo } from "@/lib/photos";
 
 
@@ -45,41 +47,7 @@ export const Route = createFileRoute("/")({
   }),
 });
 
-const REGIONAL_SLIDES = [
-  { pays: "Cameroun", ville: "Garoua — Siège social", image: photo("img_p8_6") },
-  { pays: "République Centrafricaine", ville: "Bangui", image: photo("img_p9_2") },
-  { pays: "Tchad", ville: "N'Djaména", image: photo("img_p10_6") },
-  { pays: "Mali", ville: "Bamako", image: photo("img_p12_2") },
-  { pays: "Niger", ville: "Niamey", image: photo("img_p13_6") },
-  { pays: "Nigeria", ville: "Abuja", image: photo("img_p10_2") },
-  { pays: "Mauritanie", ville: "Nouakchott", image: photo("img_p11_2") },
-];
-
 // Chaque vignette est rattachée à une catégorie métier et fait défiler ses propres visuels.
-const RESSOURCES_CATEGORIES: { label: string; alt: string; images: string[] }[] = [
-  {
-    label: "Études & conception",
-    alt: "Équipes SIAT-Engineering en études techniques et conception",
-    images: ["img_p7_1", "img_p7_2", "img_p7_3", "img_p14_1"].map(photo),
-  },
-  {
-    label: "Topographie & terrain",
-    alt: "Ingénieurs SIAT-Engineering en levés topographiques et travaux de terrain",
-    images: ["img_p8_8", "img_p8_1", "img_p13_1", "img_p12_5"].map(photo),
-  },
-  {
-    label: "Ouvrages d'art & routes",
-    alt: "Supervision d'ouvrages d'art et de chantiers routiers",
-    images: ["img_p9_1", "img_p10_2", "img_p10_6", "img_p9_3"].map(photo),
-  },
-  {
-    label: "Hydraulique & bâtiment",
-    alt: "Infrastructures hydrauliques et projets de bâtiment",
-    images: ["img_p11_2", "img_p11_3", "img_p12_2", "img_p13_6"].map(photo),
-  },
-];
-
-
 function Accueil() {
   return (
     <SiteLayout>
@@ -97,12 +65,13 @@ function Accueil() {
 }
 
 function Hero() {
+  const t = useT();
   return (
     <section className="relative isolate bg-navy-deep">
       <div className="relative w-full bg-navy-deep">
         <img
           src={hero.url}
-          alt="Équipes d'ingénieurs SIAT-Engineering en réunion d'études et en supervision de chantier"
+          alt={t("Équipes d'ingénieurs SIAT-Engineering en réunion d'études et en supervision de chantier", "SIAT-Engineering teams of engineers in a design meeting and supervising construction work")}
           width={1920}
           height={1088}
           className="block h-auto w-full object-contain"
@@ -113,26 +82,24 @@ function Hero() {
       <div className="relative mx-auto max-w-7xl px-5 py-14 lg:px-8 lg:py-20">
         <div className="border-b border-primary-foreground/15 pb-10 text-center">
           <h1 className="animate-fade-up text-4xl font-bold leading-[1.05] text-primary-foreground sm:text-5xl lg:text-6xl">
-            Groupe SIAT-Engineering
+            {t("Groupe SIAT-Engineering", "SIAT-Engineering Group")}
           </h1>
         </div>
         <p className="animate-fade-up mt-10 w-full text-center text-lg font-medium uppercase leading-relaxed tracking-wide text-primary-foreground/90 sm:text-xl lg:text-2xl lg:leading-snug">
-          Bureau d'études d'ingénierie pluridisciplinaire, accompagne ses clients-partenaires,
-          entreprises et institutions publiques ou privées, dans l'identification, la conception, la
-          réalisation et le suivi de leurs stratégies et projets
+          {t("Bureau d'études d'ingénierie pluridisciplinaire, accompagne ses clients-partenaires, entreprises et institutions publiques ou privées, dans l'identification, la conception, la réalisation et le suivi de leurs stratégies et projets", "A multidisciplinary engineering consultancy supporting its client partners, businesses and public or private institutions in identifying, designing, implementing and monitoring their strategies and projects")}
         </p>
         <div className="animate-fade-up mt-9 flex flex-wrap justify-center gap-3">
           <Link
             to="/savoir-faire"
             className="inline-flex items-center gap-2 rounded-sm bg-accent px-6 py-3.5 text-sm font-semibold text-accent-foreground transition-opacity hover:opacity-90"
           >
-            Nos domaines d'expertise <ArrowRight className="h-4 w-4" />
+            {t("Nos domaines d'expertise", "Our areas of expertise")} <ArrowRight className="h-4 w-4" />
           </Link>
           <Link
             to="/contact"
             className="inline-flex items-center gap-2 rounded-sm border border-primary-foreground/40 px-6 py-3.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-foreground hover:text-primary"
           >
-            Nous consulter
+            {t("Nous consulter", "Discuss your needs")}
           </Link>
         </div>
       </div>
@@ -166,6 +133,7 @@ function AnimatedValue({ value }: { value: string }) {
 }
 
 function Chiffres() {
+  const { CHIFFRES } = useSiteData();
   return (
     <section className="border-b border-border bg-surface">
       <div className="mx-auto grid max-w-7xl grid-cols-2 gap-px bg-border px-5 lg:grid-cols-4 lg:px-8">
@@ -183,25 +151,46 @@ function Chiffres() {
 }
 
 function Groupe() {
+  const t = useT();
+  const RESSOURCES_CATEGORIES: { label: string; alt: string; images: string[] }[] = [
+    {
+      label: t("Études & conception", "Studies & design"),
+      alt: t("Équipes SIAT-Engineering en études techniques et conception", "SIAT-Engineering teams working on technical studies and design"),
+      images: ["img_p7_1", "img_p7_2", "img_p7_3", "img_p14_1"].map(photo),
+    },
+    {
+      label: t("Topographie & terrain", "Surveying & fieldwork"),
+      alt: t("Ingénieurs SIAT-Engineering en levés topographiques et travaux de terrain", "SIAT-Engineering engineers conducting topographic surveys and fieldwork"),
+      images: ["img_p8_8", "img_p8_1", "img_p13_1", "img_p12_5"].map(photo),
+    },
+    {
+      label: t("Ouvrages d'art & routes", "Civil engineering structures & roads"),
+      alt: t("Supervision d'ouvrages d'art et de chantiers routiers", "Supervision of civil engineering structures and roadworks"),
+      images: ["img_p9_1", "img_p10_2", "img_p10_6", "img_p9_3"].map(photo),
+    },
+    {
+      label: t("Hydraulique & bâtiment", "Water engineering & buildings"),
+      alt: t("Infrastructures hydrauliques et projets de bâtiment", "Water infrastructure and building projects"),
+      images: ["img_p11_2", "img_p11_3", "img_p12_2", "img_p13_6"].map(photo),
+    },
+  ];
+
   return (
     <section className="mx-auto max-w-7xl px-5 py-24 lg:px-8">
       <div className="grid items-center gap-14 lg:grid-cols-2">
         <div>
-          <SectionTitle title="Ressources techniques" />
+          <SectionTitle title={t("Ressources techniques", "Technical resources")} />
           <p className="text-block mt-6 text-base leading-relaxed text-foreground">
-            L'intervention de Groupe SIAT-Engineering s'étend sur tout le cycle d'un projet, des
-            études d'identification, de diagnostic ou de faisabilité, jusqu'à la supervision des
-            travaux.
+            {t("L'intervention de Groupe SIAT-Engineering s'étend sur tout le cycle d'un projet, des études d'identification, de diagnostic ou de faisabilité, jusqu'à la supervision des travaux.", "SIAT-Engineering Group works across the entire project lifecycle, from identification, diagnostic and feasibility studies through to construction supervision.")}
           </p>
           <p className="text-block mt-4 text-base leading-relaxed text-foreground">
-            Ses équipes d'ingénieurs et de techniciens pluridisciplinaires sont en mesure d'assurer
-            un service optimal à chacune des composantes d'un projet.
+            {t("Ses équipes d'ingénieurs et de techniciens pluridisciplinaires sont en mesure d'assurer un service optimal à chacune des composantes d'un projet.", "Its multidisciplinary teams of engineers and technicians deliver optimal service for every component of a project.")}
           </p>
           <Link
             to="/a-propos"
             className="mt-8 inline-flex items-center gap-2 font-display text-sm font-semibold text-accent hover:gap-3 transition-all"
           >
-            Découvrir le groupe <ArrowRight className="h-4 w-4" />
+            {t("Découvrir le groupe", "Discover the Group")} <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
         <div className="grid grid-cols-2 gap-4">
@@ -227,6 +216,8 @@ function Groupe() {
 }
 
 function Domaines() {
+  const { DOMAINS } = useSiteData();
+  const t = useT();
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const domain = DOMAINS[active];
@@ -243,9 +234,9 @@ function Domaines() {
     <section className="bg-surface py-24">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <SectionTitle
-          eyebrow="Nos savoir-faire"
-          title="12 domaines d'expertise"
-          intro="L'expertise de Groupe SIAT-Engineering couvre la création, la conception, la modernisation des infrastructures modernes. Ils se développent sur la base des méthodes de calcul spécifiques et des règlements les plus récents, en tenant compte des techniques d'exécution les plus appropriées."
+          eyebrow={t("Nos savoir-faire", "Our expertise")}
+          title={t("12 domaines d'expertise", "12 areas of expertise")}
+          intro={t("L'expertise de Groupe SIAT-Engineering couvre la création, la conception, la modernisation des infrastructures modernes. Ils se développent sur la base des méthodes de calcul spécifiques et des règlements les plus récents, en tenant compte des techniques d'exécution les plus appropriées.", "SIAT-Engineering Group's expertise covers the creation, design and upgrading of modern infrastructure. Projects are developed using specific calculation methods and the latest regulations, with the most appropriate construction techniques in mind.")}
         />
 
         <div
@@ -287,7 +278,7 @@ function Domaines() {
             <div className="relative">
               <RotatingImage
                 images={images}
-                alt={`Illustrations du domaine ${domain.titre}`}
+                alt={t(`Illustrations du domaine ${domain.titre}`, `Illustrations of ${domain.titre}`)}
                 interval={3500}
                 className="aspect-[16/9] w-full"
               />
@@ -315,7 +306,7 @@ function Domaines() {
                 params={{ slug: domain.slug }}
                 className="mt-7 inline-flex items-center gap-2 rounded-sm bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
               >
-                Découvrir ce domaine <ArrowRight className="h-4 w-4" />
+                {t("Découvrir ce domaine", "Explore this area")} <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
           </div>
@@ -327,6 +318,17 @@ function Domaines() {
 
 
 function Presence() {
+  const t = useT();
+  const REGIONAL_SLIDES = [
+    { paysFr: "Cameroun", pays: t("Cameroun", "Cameroon"), ville: t("Garoua — Siège social", "Garoua — Head office"), image: photo("img_p8_6") },
+    { paysFr: "République Centrafricaine", pays: t("République Centrafricaine", "Central African Republic"), ville: "Bangui", image: photo("img_p9_2") },
+    { paysFr: "Tchad", pays: t("Tchad", "Chad"), ville: "N'Djaména", image: photo("img_p10_6") },
+    { paysFr: "Mali", pays: "Mali", ville: "Bamako", image: photo("img_p12_2") },
+    { paysFr: "Niger", pays: "Niger", ville: "Niamey", image: photo("img_p13_6") },
+    { paysFr: "Nigeria", pays: "Nigeria", ville: "Abuja", image: photo("img_p10_2") },
+    { paysFr: "Mauritanie", pays: t("Mauritanie", "Mauritania"), ville: "Nouakchott", image: photo("img_p11_2") },
+  ];
+
   const [index, setIndex] = useState(0);
   useEffect(() => {
     const id = setInterval(() => setIndex((i) => (i + 1) % REGIONAL_SLIDES.length), 2000);
@@ -337,9 +339,9 @@ function Presence() {
     <section className="relative h-[26rem] overflow-hidden bg-navy-deep">
       {REGIONAL_SLIDES.map((s, i) => (
         <img
-          key={s.pays}
+          key={s.paysFr}
           src={s.image}
-          alt={`Implantation SIAT-Engineering — ${s.pays}`}
+          alt={t(`Implantation SIAT-Engineering — ${s.pays}`, `SIAT-Engineering office — ${s.pays}`)}
           loading="lazy"
           className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${
             i === index ? "opacity-40" : "opacity-0"
@@ -347,14 +349,14 @@ function Presence() {
         />
       ))}
       <div className="relative mx-auto flex h-full max-w-7xl flex-col justify-center px-5 lg:px-8">
-        <p className="eyebrow">Présence régionale</p>
+        <p className="eyebrow">{t("Présence régionale", "Regional presence")}</p>
         <h2 className="mt-4 max-w-2xl text-3xl font-bold text-primary-foreground lg:text-4xl">
-          Sept implantations en Afrique centrale et de l'Ouest au service du continent
+          {t("Sept implantations en Afrique centrale et de l'Ouest au service du continent", "Seven locations in Central and West Africa serving the continent")}
         </h2>
         <div className="mt-8 flex flex-wrap gap-2">
           {REGIONAL_SLIDES.map((s, i) => (
             <button
-              key={s.pays}
+              key={s.paysFr}
               type="button"
               onClick={() => setIndex(i)}
               className={`rounded-sm border px-4 py-2 text-sm transition-colors ${
@@ -376,11 +378,13 @@ function Presence() {
 }
 
 function Partenaires() {
+  const { PARTNERS } = useSiteData();
+  const t = useT();
   const list = [...PARTNERS, ...PARTNERS];
   return (
     <section className="border-y border-border bg-background py-16">
       <h2 className="section-heading mx-auto max-w-7xl px-5 text-center text-3xl lg:px-8 lg:text-4xl">
-        Ils nous font confiance
+        {t("Ils nous font confiance", "They trust us")}
       </h2>
       <div className="mt-10 overflow-hidden">
         <div className="animate-marquee flex w-max items-center gap-14">
@@ -394,7 +398,7 @@ function Partenaires() {
                 {logo ? (
                   <img
                     src={logo}
-                    alt={`Logo ${p.nom}`}
+                    alt={t(`Logo ${p.nom}`, `${p.nom} logo`)}
                     loading="lazy"
                     width={256}
                     height={128}
@@ -421,28 +425,26 @@ function Partenaires() {
   );
 }
 
-const REASSURANCE = [
-  {
-    icon: ShieldCheck,
-    titre: "Qualité & conformité",
-    texte:
-      "Certification ISO en cours avec Bureau Veritas. Procédures internes calées sur les standards internationaux.",
-  },
-  {
-    icon: Landmark,
-    titre: "Rigueur institutionnelle",
-    texte:
-      "Un interlocuteur unique pour les États, agences d'exécution et bailleurs internationaux.",
-  },
-  {
-    icon: Globe2,
-    titre: "Ancrage régional",
-    texte:
-      "48% du chiffre d'affaires réalisé à l'export, une preuve concrète de notre rayonnement.",
-  },
-];
-
 function Reassurance() {
+  const t = useT();
+  const REASSURANCE = [
+    {
+      icon: ShieldCheck,
+      titre: t("Qualité & conformité", "Quality & compliance"),
+      texte: t("Certification ISO en cours avec Bureau Veritas. Procédures internes calées sur les standards internationaux.", "ISO certification underway with Bureau Veritas. Internal procedures aligned with international standards."),
+    },
+    {
+      icon: Landmark,
+      titre: t("Rigueur institutionnelle", "Institutional rigour"),
+      texte: t("Un interlocuteur unique pour les États, agences d'exécution et bailleurs internationaux.", "A single point of contact for governments, implementing agencies and international funding partners."),
+    },
+    {
+      icon: Globe2,
+      titre: t("Ancrage régional", "Regional roots"),
+      texte: t("48% du chiffre d'affaires réalisé à l'export, une preuve concrète de notre rayonnement.", "48% of revenue generated internationally, tangible evidence of our reach."),
+    },
+  ];
+
   return (
     <section className="mx-auto max-w-7xl px-5 py-24 lg:px-8">
       <div className="grid gap-6 lg:grid-cols-3">
@@ -459,6 +461,7 @@ function Reassurance() {
 }
 
 function Ressources() {
+  const t = useT();
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [consent, setConsent] = useState(false);
@@ -475,10 +478,9 @@ function Ressources() {
     <section className="bg-surface py-20">
       <div className="mx-auto grid max-w-7xl gap-10 px-5 lg:grid-cols-2 lg:px-8">
         <div className="rule-accent">
-          <h3 className="section-heading text-2xl">Présentation institutionnelle</h3>
+          <h3 className="section-heading text-2xl">{t("Présentation institutionnelle", "Corporate overview")}</h3>
           <p className="text-block mt-3 text-sm leading-relaxed text-muted-foreground">
-            Téléchargez le document de présentation du Groupe SIAT-Engineering : références,
-            organisation et domaines d'intervention.
+            {t("Téléchargez le document de présentation du Groupe SIAT-Engineering : références, organisation et domaines d'intervention.", "Download the SIAT-Engineering Group corporate profile: track record, organisation and areas of activity.")}
           </p>
           <a
             href="/presentation-groupe-siat-engineering.pdf"
@@ -487,13 +489,13 @@ function Ressources() {
             download="Presentation-Groupe-SIAT-Engineering.pdf"
             className="mt-6 inline-flex items-center gap-2 rounded-sm bg-primary px-6 py-3.5 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
           >
-            <Download className="h-4 w-4" /> Télécharger notre présentation (PDF)
+            <Download className="h-4 w-4" /> {t("Télécharger notre présentation (PDF)", "Download our corporate profile (PDF)")}
           </a>
         </div>
         <div className="rule-accent">
-          <h3 className="section-heading text-2xl">Newsletter</h3>
+          <h3 className="section-heading text-2xl">{t("Newsletter", "Newsletter")}</h3>
           <p className="text-block mt-3 text-sm leading-relaxed text-muted-foreground">
-            Recevez nos actualités projets et appels à candidatures.
+            {t("Recevez nos actualités projets et appels à candidatures.", "Receive our project updates and calls for applications.")}
           </p>
           <form onSubmit={submit} className="mt-6 space-y-3">
             <div className="flex flex-col gap-3 sm:flex-row">
@@ -502,7 +504,7 @@ function Ressources() {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="votre.email@exemple.com"
+                placeholder={t("votre.email@exemple.com", "your.email@example.com")}
                 className="flex-1 rounded-sm border border-input bg-background px-4 py-3.5 text-sm outline-none focus:border-accent"
               />
               <button
@@ -510,7 +512,7 @@ function Ressources() {
                 disabled={!consent}
                 className="rounded-sm bg-accent px-6 py-3.5 text-sm font-semibold text-accent-foreground transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
               >
-                S'inscrire
+                {t("S'inscrire", "Subscribe")}
               </button>
             </div>
             <div className="flex items-start gap-3">
@@ -524,8 +526,7 @@ function Ressources() {
                 className="mt-1 h-4 w-4 shrink-0 accent-[hsl(var(--accent))]"
               />
               <label htmlFor="nl-consent" className="text-xs leading-relaxed text-muted-foreground">
-                J'accepte de recevoir la newsletter du Groupe SIAT-Engineering. Mon adresse email
-                n'est utilisée que pour cet envoi et je peux me désinscrire à tout moment.
+                {t("J'accepte de recevoir la newsletter du Groupe SIAT-Engineering. Mon adresse email n'est utilisée que pour cet envoi et je peux me désinscrire à tout moment.", "I agree to receive the SIAT-Engineering Group newsletter. My email address is used only for this purpose, and I can unsubscribe at any time.")}
               </label>
             </div>
           </form>
@@ -536,23 +537,24 @@ function Ressources() {
 }
 
 function CtaFinal() {
+  const { COUNTRIES } = useSiteData();
+  const t = useT();
   return (
     <section className="surface-navy">
       <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 px-5 py-16 lg:flex-row lg:items-center lg:px-8">
         <div>
           <h2 className="max-w-2xl text-2xl font-bold text-primary-foreground lg:text-3xl">
-            Vous conduisez un projet d'infrastructure ? Parlons-en.
+            {t("Vous conduisez un projet d'infrastructure ? Parlons-en.", "Leading an infrastructure project? Let's talk.")}
           </h2>
           <p className="mt-3 text-sm text-primary-foreground/70">
-            Nos équipes vous répondent sous 48 heures — {COUNTRIES.length} implantations à votre
-            écoute.
+            {t("Nos équipes vous répondent sous 48 heures — ", "Our teams respond within 48 hours — ")}{COUNTRIES.length}{t(" implantations à votre écoute.", " locations ready to help.")}
           </p>
         </div>
         <Link
           to="/contact"
           className="inline-flex shrink-0 items-center gap-2 rounded-sm bg-accent px-7 py-4 text-sm font-semibold text-accent-foreground transition-opacity hover:opacity-90"
         >
-          Contacter le groupe <ArrowRight className="h-4 w-4" />
+          {t("Contacter le groupe", "Contact the Group")} <ArrowRight className="h-4 w-4" />
         </Link>
       </div>
     </section>

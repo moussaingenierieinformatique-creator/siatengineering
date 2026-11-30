@@ -1,8 +1,9 @@
+import { useT } from "@/lib/i18n";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { SiteLayout, PageHero } from "@/components/site/SiteLayout";
 import { RotatingImage } from "@/components/site/RotatingImage";
-import { DOMAINS } from "@/lib/site-data";
+import { useSiteData } from "@/lib/site-data-i18n";
 import { photo } from "@/lib/photos";
 
 
@@ -29,12 +30,14 @@ export const Route = createFileRoute("/savoir-faire/")({
 });
 
 function SavoirFaire() {
+  const t = useT();
+  const { DOMAINS } = useSiteData();
   return (
     <SiteLayout>
       <PageHero
-        eyebrow="Nos savoir-faire"
-        title="12 domaines d'expertise"
-        intro="De l'étude préalable à la réception des ouvrages, une maîtrise complète du cycle de projet."
+        eyebrow={t("Nos savoir-faire", "Our expertise")}
+        title={t("12 domaines d'expertise", "12 areas of expertise")}
+        intro={t("De l'étude préalable à la réception des ouvrages, une maîtrise complète du cycle de projet.", "From preliminary studies to project handover, comprehensive expertise throughout the project lifecycle.")}
         image={photo("img_p8_7")}
       />
       <section className="mx-auto max-w-7xl px-5 py-24 lg:px-8">
@@ -67,7 +70,7 @@ function SavoirFaire() {
                   {d.accroche}
                 </p>
                 <span className="mt-5 inline-flex items-center gap-2 font-display text-xs font-semibold uppercase tracking-widest text-accent">
-                  Découvrir <ArrowRight className="h-3.5 w-3.5" />
+                  {t("Découvrir", "Learn more")} <ArrowRight className="h-3.5 w-3.5" />
                 </span>
               </div>
             </Link>

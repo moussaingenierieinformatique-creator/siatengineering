@@ -1,29 +1,34 @@
+import { useT } from "@/lib/i18n";
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { Menu, X, ChevronDown } from "lucide-react";
 import logo from "@/assets/logo-siat.jpg.asset.json";
-import { DOMAINS } from "@/lib/site-data";
+import { useSiteData } from "@/lib/site-data-i18n";
+import { LanguageSwitcher } from "@/components/site/LanguageSwitcher";
 import { cn } from "@/lib/utils";
 
-const NAV = [
-  { to: "/", label: "Accueil" },
-  { to: "/a-propos", label: "À propos" },
-  { to: "/savoir-faire", label: "Nos savoir-faire" },
-  { to: "/contact", label: "Contact" },
-  { to: "/carriere", label: "Carrière" },
+const makeNav = (t: ReturnType<typeof useT>) => [
+  { to: "/", label: t("Accueil", "Home") },
+  { to: "/a-propos", label: t("À propos", "About us") },
+  { to: "/savoir-faire", label: t("Nos savoir-faire", "Our expertise") },
+  { to: "/contact", label: t("Contact", "Contact") },
+  { to: "/carriere", label: t("Carrière", "Careers") },
 ];
 
 export function Header() {
+  const t = useT();
+  const NAV = makeNav(t);
+  const { DOMAINS } = useSiteData();
   const [open, setOpen] = useState(false);
   const [expertOpen, setExpertOpen] = useState(false);
 
   return (
     <header className="sticky top-0 z-50 border-b border-border/70 bg-background/95 backdrop-blur">
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-6 px-5 lg:px-8">
-        <Link to="/" className="group flex items-center gap-3" aria-label="Groupe SIAT-Engineering">
+        <Link to="/" className="group flex items-center gap-3" aria-label={t("Groupe SIAT-Engineering", "SIAT-Engineering Group")}>
           <img
             src={logo.url}
-            alt="Logo Groupe SIAT-Engineering"
+            alt={t("Logo Groupe SIAT-Engineering", "SIAT-Engineering Group logo")}
             width={260}
             height={162}
             className="animate-fade-in h-14 w-auto transition-transform duration-500 ease-out group-hover:scale-105 sm:h-16 lg:h-[4.5rem]"
@@ -78,26 +83,31 @@ export function Header() {
               </Link>
             ),
           )}
+          <LanguageSwitcher />
           <Link
             to="/contact"
             className="ml-3 inline-flex items-center rounded-sm bg-accent px-5 py-2.5 text-sm font-semibold text-accent-foreground transition-opacity hover:opacity-90"
           >
-            Nous consulter
+            {t("Nous consulter", "Discuss your project")}
           </Link>
         </nav>
 
+        <div className="flex items-center gap-2 lg:hidden">
+          <LanguageSwitcher />
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
-          aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
+          aria-label={open ? t("Fermer le menu", "Close menu") : t("Ouvrir le menu", "Open menu")}
           className="rounded p-2 text-foreground lg:hidden"
         >
           {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
         </button>
+        </div>
       </div>
 
       <div className={cn("border-t border-border lg:hidden", open ? "block" : "hidden")}>
         <nav className="mx-auto max-w-7xl px-5 py-4">
+          <LanguageSwitcher />
           {NAV.map((item) => (
             <Link
               key={item.to}

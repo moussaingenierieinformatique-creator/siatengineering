@@ -2,8 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 import { DOMAINS } from "@/lib/site-data";
 
-// TODO: replace with your project URL once a project name or custom domain is set.
-const BASE_URL = "";
+// Primary domain (switch to the .org once it is live).
+const BASE_URL = "https://groupesiatengineering.company";
 
 interface SitemapEntry {
   path: string;
