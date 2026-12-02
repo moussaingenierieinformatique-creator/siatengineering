@@ -6,6 +6,8 @@
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 import { mcpPlugin } from "@lovable.dev/mcp-js/stacks/tanstack/vite";
+import { loadEnv } from "vite";
+import path from "node:path";
 
 export default defineConfig({
   tanstackStart: {
@@ -14,6 +16,20 @@ export default defineConfig({
     server: { entry: "server" },
   },
   vite: {
-    plugins: [mcpPlugin()],
+    plugins: [mcpPlugin(), {
+      name: "email-server-environment",
+      config: (_config, { mode }) => {
+        // Keep the shared config's VITE_ injection unchanged; these values
+        // are available to server handlers only, never to client define.
+        Object.assign(process.env, loadEnv(mode, process.cwd(), ""));
+      },
+    }],
+    resolve: {
+      alias: [
+        { find: "entities/lib/decode.js", replacement: path.resolve("node_modules/entities/lib/decode.js") },
+        { find: "entities/lib/encode.js", replacement: path.resolve("node_modules/entities/lib/encode.js") },
+        { find: /^entities$/, replacement: path.resolve("node_modules/entities") },
+      ],
+    },
   },
 });
