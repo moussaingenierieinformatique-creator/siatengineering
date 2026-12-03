@@ -1,12 +1,13 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
-import { Mail, MapPin, Phone, Send, Navigation } from "lucide-react";
+import { Mail, MapPin, Phone, Send, Navigation, ArrowRight } from "lucide-react";
 import { SiteLayout, PageHero } from "@/components/site/SiteLayout";
 import { AfricaPresenceMap } from "@/components/site/AfricaPresenceMap";
 import { useSiteData } from "@/lib/site-data-i18n";
 import { useT } from "@/lib/i18n";
 import { photo } from "@/lib/photos";
 import { telHref } from "@/lib/utils";
+import { CATEGORIES, realisationsFor } from "@/lib/realisations";
 
 export const Route = createFileRoute("/contact")({
   component: Contact,
@@ -71,6 +72,7 @@ function Contact() {
         ]}
       />
 
+      <svg viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true" className="relative z-[5] -mt-14 block h-14 w-full"><path d="M0 60 C 480 0, 960 10, 1440 0 L1440 60 Z" fill="var(--background)" /></svg>
       <section className="relative z-10 mx-auto -mt-10 max-w-7xl px-5 pb-16 lg:px-8">
         <div className="grid gap-6 lg:grid-cols-2">
           <div className="rounded-md border border-border bg-card p-6 shadow-[var(--shadow-card)] lg:p-8">
@@ -143,45 +145,53 @@ function Contact() {
           </div>
         </div>
 
-        <h2 className="mt-14 border-l-4 border-accent pl-3 font-display text-2xl font-bold text-primary">{t("Nos implantations", "Our offices")}</h2>
-        <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {COUNTRIES.map((c) => {
-            const dg = c.contacts.find((k) => k.photo) ?? c.contacts[0];
-            return (
-              <div key={c.paysFr} className="group flex flex-col overflow-hidden rounded-md border border-border bg-card shadow-[var(--shadow-card)]">
-                <div className="flag-silk h-20 overflow-hidden bg-navy-deep">
-                  <img src={FLAGS[c.paysFr]} alt={t(`Drapeau ${c.pays}`, `Flag of ${c.pays}`)} loading="lazy" className="animate-flag-wave h-full w-full object-cover" />
+        <div className="mt-6 grid gap-6 lg:grid-cols-2">
+          <div className="space-y-3">
+            {COUNTRIES.map((c) => {
+              const dg = c.contacts.find((k) => k.photo) ?? c.contacts[0];
+              return (
+                <div key={c.paysFr} className="flex overflow-hidden rounded-md border border-border bg-card shadow-[var(--shadow-card)]">
+                  <div className="flag-silk w-40 shrink-0 overflow-hidden bg-navy-deep">
+                    <img src={FLAGS[c.paysFr]} alt={t(`Drapeau ${c.pays}`, `Flag of ${c.pays}`)} loading="lazy" className="animate-flag-wave h-full w-full object-cover" />
+                  </div>
+                  <div className="min-w-0 flex-1 p-4">
+                    <span className="block h-0.5 w-6 bg-accent" />
+                    <h3 className="mt-2 font-display text-base font-bold text-foreground">{c.pays} : {c.statut}</h3>
+                    <p className="text-xs text-muted-foreground">{dg?.nom}{dg?.poste ? ` — ${dg.poste}` : ""} · {c.ville}</p>
+                    <a href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(c.mapQuery)}`} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex items-center gap-1.5 rounded-sm border border-accent px-3 py-1 text-xs font-semibold text-accent transition-colors hover:bg-accent hover:text-accent-foreground">
+                      {t("Itinéraire", "Directions")} <ArrowRight className="h-3.5 w-3.5" />
+                    </a>
+                  </div>
                 </div>
-                <div className="relative h-56 overflow-hidden bg-surface">
-                  {dg?.photo ? (
-                    <img src={dg.photo} alt={dg.nom} loading="lazy" className="h-full w-full object-cover object-[center_20%] transition duration-500 group-hover:scale-105" />
-                  ) : (
-                    <div className="flex h-full items-center justify-center font-display text-4xl font-bold text-accent">{c.pays.slice(0, 2).toUpperCase()}</div>
-                  )}
-                </div>
-                <div className="flex flex-1 flex-col gap-0 p-4 pb-4 [&>a:last-child]:mt-3 [&>a:last-child]:self-start">
-                  <span className="block h-0.5 w-6 bg-accent" />
-                  <h3 className="mt-2 font-display text-base font-bold text-foreground">{c.pays}</h3>
-                  {dg && <p className="text-sm font-semibold text-primary">{dg.nom}</p>}
-                  {dg?.poste && <p className="text-xs text-muted-foreground">{dg.poste}</p>}
-                  <p className="mt-2 flex items-start gap-1.5 text-xs text-muted-foreground"><MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent" />{c.adresses?.length ? c.adresses.join(" · ") : c.ville}</p>
-                  {c.telephones.map((tel) => (
-                    <a key={tel} href={telHref(tel)} className="mt-1 flex items-center gap-1.5 text-xs text-primary hover:text-accent"><Phone className="h-3.5 w-3.5 shrink-0 text-accent" />{tel}</a>
-                  ))}
-                  {dg?.email && <a href={`mailto:${dg.email}`} className="mt-1 flex items-center gap-1.5 break-all text-xs text-primary hover:text-accent"><Mail className="h-3.5 w-3.5 shrink-0 text-accent" />{dg.email}</a>}
-                  {c.contacts.filter((k) => k !== dg).map((k) => (
-                    <p key={k.nom} className="mt-2 border-t border-border pt-2 text-xs text-muted-foreground"><span className="font-semibold text-foreground">{k.nom}</span>{k.poste ? ` — ${k.poste}` : ""}{k.email ? <a href={`mailto:${k.email}`} className="block break-all text-primary hover:text-accent">{k.email}</a> : null}</p>
-                  ))}
-                  <a href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(c.mapQuery)}`} target="_blank" rel="noopener noreferrer" className="mt-auto inline-flex w-fit translate-y-0 items-center gap-1.5 rounded-sm border border-accent px-3 py-1 text-xs font-semibold text-accent transition-colors hover:bg-accent hover:text-accent-foreground">
-                    <Navigation className="h-3.5 w-3.5" /> {t("Itinéraire", "Directions")}
-                  </a>
-                </div>
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
+
+          <div className="rounded-md border border-border bg-card p-6 shadow-[var(--shadow-card)]">
+            <h2 className="border-l-4 border-accent pl-3 font-display text-2xl font-bold text-primary">{t("Nos réalisations", "Our projects")}</h2>
+            <div className="mt-5 space-y-4">
+              {(["batiment", "route", "hydroagricole"] as const).map((cat) => {
+                const r = realisationsFor(cat)[0];
+                return (
+                  <div key={cat} className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-center gap-4">
+                    <div className="relative aspect-[16/10] overflow-hidden rounded-sm bg-surface shadow-[var(--shadow-card)]">
+                      {r && <img src={r.url} alt={t(CATEGORIES[cat].fr, CATEGORIES[cat].en)} loading="lazy" className="h-full w-full object-cover" />}
+                      <span className="absolute left-2 top-2 rounded-sm bg-navy-deep/80 px-2 py-0.5 text-xs font-semibold text-primary-foreground">{t("Photos", "Photos")} ▸</span>
+                    </div>
+                    <div>
+                      <h3 className="font-display text-base font-bold text-primary">{t(CATEGORIES[cat].fr, CATEGORIES[cat].en)}</h3>
+                      <Link to="/realisations" search={{ cat }} className="mt-2 inline-flex items-center gap-1.5 rounded-sm border border-accent px-3 py-1 text-xs font-semibold text-accent transition-colors hover:bg-accent hover:text-accent-foreground">
+                        {t("Voir plus", "See more")} <ArrowRight className="h-3.5 w-3.5" />
+                      </Link>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
         </div>
 
-        <h2 className="mt-14 border-l-4 border-accent pl-3 font-display text-2xl font-bold text-primary">{t("Nos contacts par pays", "Our contacts by country")}</h2>
+        <h2 className="mt-14 border-l-4 border-accent pl-3 font-display text-2xl font-bold text-primary">{t("Directeurs des pays", "Country directors")}</h2>
         <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
           {COUNTRIES.flatMap((c) =>
             c.contacts.map((p) => (
