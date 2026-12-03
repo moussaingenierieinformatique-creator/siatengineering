@@ -144,56 +144,41 @@ function Contact() {
         </div>
 
         <h2 className="mt-14 border-l-4 border-accent pl-3 font-display text-2xl font-bold text-primary">{t("Nos implantations", "Our offices")}</h2>
-        <div className="mt-6 grid gap-4 md:grid-cols-2">
-          {COUNTRIES.map((c) => (
-            <div key={c.paysFr} className="flex overflow-hidden rounded-md border border-border bg-card shadow-[var(--shadow-card)]">
-              <div className="flag-silk w-36 shrink-0 overflow-hidden bg-navy-deep sm:w-44">
-                <img src={FLAGS[c.paysFr]} alt={t(`Drapeau ${c.pays}`, `Flag of ${c.pays}`)} loading="lazy" className="animate-flag-wave h-full w-full object-cover" />
-              </div>
-              <div className="min-w-0 flex-1 p-4">
-                <span className="block h-0.5 w-6 bg-accent" />
-                <h3 className="mt-2 font-display text-base font-bold text-foreground">{c.pays}</h3>
-                <p className="text-xs text-muted-foreground">{c.statut} — {c.adresses?.length ? c.adresses.join(" · ") : c.ville}</p>
-                <div className="mt-1 flex flex-wrap gap-x-3 text-xs">
-                  {c.telephones.map((tel) => (
-                    <a key={tel} href={telHref(tel)} className="inline-flex items-center gap-1 text-primary hover:text-accent"><Phone className="h-3 w-3" />{tel}</a>
-                  ))}
+        <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {COUNTRIES.map((c) => {
+            const dg = c.contacts.find((k) => k.photo) ?? c.contacts[0];
+            return (
+              <div key={c.paysFr} className="group flex flex-col overflow-hidden rounded-md border border-border bg-card shadow-[var(--shadow-card)]">
+                <div className="flag-silk h-20 overflow-hidden bg-navy-deep">
+                  <img src={FLAGS[c.paysFr]} alt={t(`Drapeau ${c.pays}`, `Flag of ${c.pays}`)} loading="lazy" className="animate-flag-wave h-full w-full object-cover" />
                 </div>
-                <a href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(c.mapQuery)}`} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex items-center gap-1.5 rounded-sm border border-accent px-3 py-1 text-xs font-semibold text-accent transition-colors hover:bg-accent hover:text-accent-foreground">
-                  <Navigation className="h-3.5 w-3.5" /> {t("Itinéraire", "Directions")}
-                </a>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <h2 className="mt-14 border-l-4 border-accent pl-3 font-display text-2xl font-bold text-primary">{t("Nos contacts par pays", "Our contacts by country")}</h2>
-        <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
-          {COUNTRIES.flatMap((c) =>
-            c.contacts.map((p) => (
-              <div key={`${c.paysFr}-${p.nom}`} className="group overflow-hidden rounded-md border border-border bg-card shadow-[var(--shadow-card)]">
-                <div className="relative isolate h-44 overflow-hidden bg-surface">
-                  <img src={FLAGS[c.paysFr]} alt="" aria-hidden="true" loading="lazy" className="absolute inset-0 -z-10 h-full w-full object-cover opacity-60" />
-                  {p.photo ? (
-                    <img src={p.photo} alt={p.nom} loading="lazy" className="h-full w-full object-cover object-[center_20%] transition duration-500 group-hover:scale-110 group-hover:blur-sm" />
+                <div className="relative h-56 overflow-hidden bg-surface">
+                  {dg?.photo ? (
+                    <img src={dg.photo} alt={dg.nom} loading="lazy" className="h-full w-full object-cover object-[center_20%] transition duration-500 group-hover:scale-105" />
                   ) : (
-                    <div className="flex h-full items-center justify-center font-display text-4xl font-bold text-accent">{p.nom.split(" ").slice(0, 2).map((w) => w[0]).join("")}</div>
+                    <div className="flex h-full items-center justify-center font-display text-4xl font-bold text-accent">{c.pays.slice(0, 2).toUpperCase()}</div>
                   )}
-                  <div className="absolute inset-0 flex flex-col justify-end gap-1 bg-navy-deep/70 p-3 text-xs text-primary-foreground opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                    {p.email && <a href={`mailto:${p.email}`} className="break-all hover:text-accent">{p.email}</a>}
-                    {p.telephones.map((tel) => <a key={tel} href={telHref(tel)} className="hover:text-accent">{tel}</a>)}
-                  </div>
                 </div>
-                <div className="flex items-start gap-2.5 p-3">
-                  <img src={FLAGS[c.paysFr]} alt="" aria-hidden="true" className="mt-0.5 h-5 w-7 shrink-0 rounded-[2px] object-cover" />
-                  <div className="min-w-0">
-                    <p className="font-display text-sm font-bold leading-tight text-foreground">{p.nom}</p>
-                    <p className="text-xs text-muted-foreground">{p.poste ? `${p.poste} · ` : ""}{c.pays}</p>
-                  </div>
+                <div className="flex flex-1 flex-col gap-0 p-4 pb-4 [&>a:last-child]:mt-3 [&>a:last-child]:self-start">
+                  <span className="block h-0.5 w-6 bg-accent" />
+                  <h3 className="mt-2 font-display text-base font-bold text-foreground">{c.pays}</h3>
+                  {dg && <p className="text-sm font-semibold text-primary">{dg.nom}</p>}
+                  {dg?.poste && <p className="text-xs text-muted-foreground">{dg.poste}</p>}
+                  <p className="mt-2 flex items-start gap-1.5 text-xs text-muted-foreground"><MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent" />{c.adresses?.length ? c.adresses.join(" · ") : c.ville}</p>
+                  {c.telephones.map((tel) => (
+                    <a key={tel} href={telHref(tel)} className="mt-1 flex items-center gap-1.5 text-xs text-primary hover:text-accent"><Phone className="h-3.5 w-3.5 shrink-0 text-accent" />{tel}</a>
+                  ))}
+                  {dg?.email && <a href={`mailto:${dg.email}`} className="mt-1 flex items-center gap-1.5 break-all text-xs text-primary hover:text-accent"><Mail className="h-3.5 w-3.5 shrink-0 text-accent" />{dg.email}</a>}
+                  {c.contacts.filter((k) => k !== dg).map((k) => (
+                    <p key={k.nom} className="mt-2 border-t border-border pt-2 text-xs text-muted-foreground"><span className="font-semibold text-foreground">{k.nom}</span>{k.poste ? ` — ${k.poste}` : ""}{k.email ? <a href={`mailto:${k.email}`} className="block break-all text-primary hover:text-accent">{k.email}</a> : null}</p>
+                  ))}
+                  <a href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(c.mapQuery)}`} target="_blank" rel="noopener noreferrer" className="mt-auto inline-flex w-fit translate-y-0 items-center gap-1.5 rounded-sm border border-accent px-3 py-1 text-xs font-semibold text-accent transition-colors hover:bg-accent hover:text-accent-foreground">
+                    <Navigation className="h-3.5 w-3.5" /> {t("Itinéraire", "Directions")}
+                  </a>
                 </div>
               </div>
-            )),
-          )}
+            );
+          })}
         </div>
       </section>
     </SiteLayout>
