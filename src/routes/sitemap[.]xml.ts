@@ -20,6 +20,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/a-propos", changefreq: "monthly", priority: "0.8" },
           { path: "/savoir-faire", changefreq: "monthly", priority: "0.9" },
           { path: "/contact", changefreq: "yearly", priority: "0.7" },
+          { path: "/realisations", changefreq: "monthly", priority: "0.8" },
           { path: "/carriere", changefreq: "monthly", priority: "0.6" },
           ...DOMAINS.map((d) => ({
             path: `/savoir-faire/${d.slug}`,

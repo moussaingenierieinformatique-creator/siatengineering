@@ -5,6 +5,8 @@ import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { getDomain, type Domain } from "@/lib/site-data";
 import { photo } from "@/lib/photos";
+import { ProjectPhotoGallery } from "@/components/site/ProjectPhotoGallery";
+import { categorieForDomain, realisationsFor } from "@/lib/realisations";
 
 export const Route = createFileRoute("/savoir-faire/$slug")({
   loader: ({ params }): Domain => {
@@ -40,6 +42,8 @@ function DomainePage() {
   const next = DOMAINS[(idx + 1) % DOMAINS.length];
   const cover = photo(domain.images[0]);
   const gallery = domain.images.slice(1).map(photo);
+  const projCat = categorieForDomain(domain.slug);
+  const projets = projCat ? realisationsFor(projCat) : [];
 
   return (
     <SiteLayout>
@@ -116,16 +120,40 @@ function DomainePage() {
             <p className="eyebrow">{t("Sur le terrain", "In the field")}</p>
             <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {gallery.map((src, i) => (
-                <img
-                  key={src}
-                  src={src}
-                  alt={t(`${domain.titre} — intervention SIAT-Engineering ${i + 1}`, `${domain.titre} — SIAT-Engineering fieldwork ${i + 1}`)}
-                  loading="lazy"
-                  className="h-60 w-full rounded-sm object-cover shadow-[var(--shadow-card)]"
-                />
+                <figure key={src} tabIndex={0} className="group relative h-60 overflow-hidden rounded-sm shadow-[var(--shadow-card)]">
+                  <img
+                    src={src}
+                    alt={t(`${domain.titre} — intervention SIAT-Engineering ${i + 1}`, `${domain.titre} — SIAT-Engineering fieldwork ${i + 1}`)}
+                    loading="lazy"
+                    className="size-full object-cover transition duration-500 group-hover:scale-110 group-hover:blur-sm group-focus:blur-sm"
+                  />
+                  <span className="absolute bottom-3 left-3 rounded-sm bg-navy-deep/75 px-2.5 py-1 text-xs font-semibold text-primary-foreground transition-opacity group-hover:opacity-0">
+                    {domain.titre}
+                  </span>
+                  <figcaption className="absolute inset-0 flex flex-col justify-end gap-2 bg-navy-deep/60 p-5 text-primary-foreground opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus:opacity-100">
+                    <span className="font-display text-lg font-semibold">{domain.titre}</span>
+                    <span className="text-sm text-primary-foreground/85">{domain.accroche}</span>
+                  </figcaption>
+                </figure>
               ))}
             </div>
           </div>
+        </section>
+      )}
+
+      {projCat && projets.length > 0 && (
+        <section className="mx-auto max-w-7xl px-5 py-20 lg:px-8">
+          <p className="eyebrow">{t("Nos réalisations dans ce domaine", "Our projects in this field")}</p>
+          <div className="mt-8">
+            <ProjectPhotoGallery items={projets.slice(0, 9)} />
+          </div>
+          <Link
+            to="/realisations"
+            search={{ cat: projCat }}
+            className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-accent hover:underline"
+          >
+            {t("Voir toutes les photos", "See all photos")} ({projets.length}) <ArrowRight className="h-4 w-4" />
+          </Link>
         </section>
       )}
 

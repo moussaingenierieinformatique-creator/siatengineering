@@ -11,6 +11,7 @@ const makeNav = (t: ReturnType<typeof useT>) => [
   { to: "/", label: t("Accueil", "Home") },
   { to: "/a-propos", label: t("À propos", "About us") },
   { to: "/savoir-faire", label: t("Nos savoir-faire", "Our expertise") },
+  { to: "/realisations", label: t("Réalisations", "Projects") },
   { to: "/contact", label: t("Contact", "Contact") },
   { to: "/carriere", label: t("Carrière", "Careers") },
 ];
