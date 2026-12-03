@@ -180,6 +180,35 @@ function Contact() {
             );
           })}
         </div>
+
+        <h2 className="mt-14 border-l-4 border-accent pl-3 font-display text-2xl font-bold text-primary">{t("Nos contacts par pays", "Our contacts by country")}</h2>
+        <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+          {COUNTRIES.flatMap((c) =>
+            c.contacts.map((p) => (
+              <div key={`${c.paysFr}-${p.nom}`} className="group overflow-hidden rounded-md border border-border bg-card shadow-[var(--shadow-card)]">
+                <div className="relative isolate h-44 overflow-hidden bg-surface">
+                  <img src={FLAGS[c.paysFr]} alt="" aria-hidden="true" loading="lazy" className="absolute inset-0 -z-10 h-full w-full object-cover opacity-60" />
+                  {p.photo ? (
+                    <img src={p.photo} alt={p.nom} loading="lazy" className="h-full w-full object-cover object-[center_20%] transition duration-500 group-hover:scale-110 group-hover:blur-sm" />
+                  ) : (
+                    <div className="flex h-full items-center justify-center font-display text-4xl font-bold text-accent">{p.nom.split(" ").slice(0, 2).map((w) => w[0]).join("")}</div>
+                  )}
+                  <div className="absolute inset-0 flex flex-col justify-end gap-1 bg-navy-deep/70 p-3 text-xs text-primary-foreground opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                    {p.email && <a href={`mailto:${p.email}`} className="break-all hover:text-accent">{p.email}</a>}
+                    {p.telephones.map((tel) => <a key={tel} href={telHref(tel)} className="hover:text-accent">{tel}</a>)}
+                  </div>
+                </div>
+                <div className="flex items-start gap-2.5 p-3">
+                  <img src={FLAGS[c.paysFr]} alt="" aria-hidden="true" className="mt-0.5 h-5 w-7 shrink-0 rounded-[2px] object-cover" />
+                  <div className="min-w-0">
+                    <p className="font-display text-sm font-bold leading-tight text-foreground">{p.nom}</p>
+                    <p className="text-xs text-muted-foreground">{p.poste ? `${p.poste} · ` : ""}{c.pays}</p>
+                  </div>
+                </div>
+              </div>
+            )),
+          )}
+        </div>
       </section>
     </SiteLayout>
   );
