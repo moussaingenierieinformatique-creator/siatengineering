@@ -53,10 +53,17 @@ function SavoirFaire() {
                 <RotatingImage
                   images={d.images.map((n) => photo(n)).filter(Boolean)}
                   alt={d.titre}
-                  interval={4000 + i * 450}
+                  interval={3000}
                   delay={i * 350}
-                  className="h-full w-full transition-transform duration-500 group-hover:scale-105"
+                  className="h-full w-full transition duration-500 group-hover:scale-110 group-hover:blur-sm"
                 />
+                <span className="absolute bottom-3 left-3 z-10 rounded-sm bg-navy-deep/75 px-2.5 py-1 text-xs font-semibold text-primary-foreground backdrop-blur-xs transition-opacity duration-300 group-hover:opacity-0">
+                  {d.titre}
+                </span>
+                <span className="absolute inset-0 z-10 flex flex-col justify-end gap-1.5 bg-navy-deep/60 p-4 text-primary-foreground opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                  <span className="font-display text-base font-semibold leading-snug">{d.titre}</span>
+                  <span className="line-clamp-3 text-xs leading-relaxed text-primary-foreground/85">{d.accroche}</span>
+                </span>
                 <span className="absolute left-0 top-0 z-10 bg-accent px-3 py-1.5 font-display text-xs font-bold text-accent-foreground">
                   {String(d.numero).padStart(2, "0")}
                 </span>

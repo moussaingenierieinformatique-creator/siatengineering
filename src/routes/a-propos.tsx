@@ -157,59 +157,37 @@ function APropos() {
       </section>
 
       <section className="mx-auto max-w-7xl px-5 py-24 lg:px-8">
-        <SectionTitle eyebrow={t("2.5 Direction générale", "2.5 General management")} title={t("Nos directions par pays", "Our country management teams")} />
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <SectionTitle eyebrow={t("2.5 Direction générale", "2.5 General management")} title={t("Directeurs des pays", "Country directors")} />
+        <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
           {COUNTRIES.map((c) => {
             const portrait = c.contacts.find((k) => k.photo)?.photo;
             const flag = flagOf(c.paysFr);
             return (
-              <div
-                key={c.paysFr}
-                className="card-lift overflow-hidden rounded-sm border border-border bg-card"
-              >
-                {/* Bandeau d'informations posé sur le drapeau du pays */}
-                <div className="relative isolate overflow-hidden">
+              <div key={c.paysFr} className="card-lift overflow-hidden rounded-sm border border-border bg-card shadow-[var(--shadow-card)]">
+                <div className="relative isolate h-44 overflow-hidden bg-surface">
                   {flag && (
-                    <img
-                      src={flag}
-                      alt=""
-                      aria-hidden="true"
-                      loading="lazy"
-                      className="absolute inset-0 h-full w-full object-cover"
-                    />
+                    <img src={flag} alt="" aria-hidden="true" loading="lazy" className="absolute inset-0 -z-10 h-full w-full object-cover opacity-60" />
                   )}
-                  <div className="absolute inset-0 bg-navy-deep/85" aria-hidden="true" />
-                  <div className="relative p-5 [text-shadow:0_2px_6px_rgba(0,0,0,0.85)]">
-                    <h3 className="font-display text-lg font-bold text-primary-foreground">
-                      {c.directeur}
-                    </h3>
-                    <p className="mt-1 text-sm font-semibold text-primary-foreground">
-                      {t("Directeur Général", "Managing Director")} — {c.ville}
-                    </p>
-                    <p className="mt-2 font-display text-xs font-bold uppercase tracking-widest text-primary-foreground">
-                      {c.pays}
-                    </p>
-                    <a
-                      href={`mailto:${c.emailDirection}`}
-                      className="mt-3 block break-all text-sm font-medium text-primary-foreground underline-offset-4 hover:underline"
-                    >
-                      {c.emailDirection}
-                    </a>
-                  </div>
-                </div>
-                <div className="relative h-60 w-full overflow-hidden bg-surface">
                   {portrait ? (
                     <img
                       src={portrait}
                       alt={t(`${c.directeur} — Directeur ${c.pays}`, `${c.directeur} — Director, ${c.pays}`)}
                       loading="lazy"
-                      className="h-full w-full object-cover object-[center_25%]"
+                      className="h-full w-full object-cover object-[center_20%]"
                     />
                   ) : (
-                    <div className="flex h-full w-full items-center justify-center font-display text-4xl font-bold text-primary/40">
-                      {c.pays.slice(0, 2).toUpperCase()}
-                    </div>
+                    <div className="flex h-full items-center justify-center font-display text-4xl font-bold text-primary/40">{c.pays.slice(0, 2).toUpperCase()}</div>
                   )}
+                </div>
+                <div className="flex items-start gap-3 p-3">
+                  {flag && <img src={flag} alt={t(`Drapeau ${c.pays}`, `Flag of ${c.pays}`)} loading="lazy" className="mt-0.5 h-5 w-7 shrink-0 rounded-[2px] object-cover" />}
+                  <div className="min-w-0">
+                    <p className="font-display text-sm font-bold leading-tight text-foreground">{c.directeur}</p>
+                    <p className="text-sm text-muted-foreground">{c.pays}</p>
+                    {c.emailDirection && (
+                      <a href={`mailto:${c.emailDirection}`} className="mt-1 block truncate text-xs text-accent hover:underline">{c.emailDirection}</a>
+                    )}
+                  </div>
                 </div>
               </div>
             );
